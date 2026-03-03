@@ -1,0 +1,53 @@
+import time
+import pyautogui
+import pandas
+
+#fica lendo e mostrando a posição do mouse
+while True:                         
+     time.sleep(0.3)                 
+     print(pyautogui.position())  
+
+#mostra toda a tabela
+tabela = pandas.read_csv('produtos.csv')
+print (tabela)
+
+
+# Sim, é possível caso ache melhor:
+
+# import pyautogui
+
+# # Descobre o tamanho do monitor
+# largura, altura = pyautogui.size()
+
+# # Calcula a posição: 55% da largura e 34% da altura
+# posicao_x = largura * 0.55
+# posicao_y = altura * 0.34
+
+# # Clica no local exato
+# pyautogui.click(x=posicao_x, y=posicao_y)
+
+#---------------------------------------------------
+
+# linhas e colunas exeplo: A4, C3... ?
+# Sobre localizar células no estilo Excel (A4, C3...) no Pandas Não é possível usar letras. No Python e no Pandas nós não usamos letras para as colunas. Em vez disso, usamos apenas números. E o detalhe mais importante: no Python, sempre começamos a contar do zero.
+
+# Ou seja:
+
+# A coluna A é a 0, a coluna B é a 1, a coluna C é a 2...
+# A linha 1 do Excel é a 0 (no Python), então a linha 3 vira a 2, e a linha 4 vira a 3.
+# Se o seu arquivo não tem um cabeçalho (título nas colunas), você avisa isso na hora de ler a tabela (header=None) e usa o comando .iloc[linha, coluna] para pegar o valor exato:
+
+# ---
+
+# import pandas as pd
+
+# # O header=None avisa que a planilha não tem cabeçalho
+# tabela = pd.read_csv("arquivo.csv", header=None)
+
+# # Para pegar a célula C3 do Excel (Linha 3 -> 2 | Coluna C -> 2)
+# valor_c3 = tabela.iloc[2, 2]
+
+# # Para pegar a célula A4 do Excel (Linha 4 -> 3 | Coluna A -> 0)
+# valor_a4 = tabela.iloc[3, 0]
+
+# Nesse caso, melhor trabalhar a base de dados e adicionar um cabeçalho.
